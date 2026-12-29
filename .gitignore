@@ -1,0 +1,33 @@
+# === SECRETS & valeurs reelles — NE JAMAIS committer ===
+# State Terraform : contient la vraie cle secrete de dev-leaked en clair
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+crash.log
+
+# Cles SSH generees par le TP07 (famille C)
+*.pem
+
+# Sorties d'audit : contiennent l'ID de compte AWS reel
+inventaire.json
+scripts/inventaire.json
+*.scoutsuite/
+scoutsuite-report/
+output/
+prowler-output/
+*.ocsf.json
+
+# Profils / credentials AWS locaux (au cas ou)
+.aws/
+credentials
+config
+
+# Divers
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+/tmp/
+*.log
