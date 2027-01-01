@@ -31,3 +31,7 @@ venv/
 .DS_Store
 /tmp/
 *.log
+
+# Valeurs locales du labo fournies par Emma (propre a chaque poste)
+_env.local.sh
+scripts/_env.local.sh

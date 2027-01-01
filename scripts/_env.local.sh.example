@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# _env.local.sh.example
+# Pour un coequipier qui fait l'exploitation (TP07) SANS Terraform.
+# Emma deploie, lance "terraform output", et te donne les 5 valeurs ci-dessous.
+# Copie ce fichier en "_env.local.sh" et remplis-les :
+#     cp _env.local.sh.example _env.local.sh && nano _env.local.sh
+# Puis configure le profil dev-leaked avec les 2 cles qu'Emma te donne :
+#     aws configure --profile dev-leaked      (region us-east-1)
+
+export DEV_POLICY_ARN="arn:aws:iam::XXXXXXXXXXXX:policy/labo-dev-policy"
+export OPS_ADMIN="labo-ops-admin"
+export EC2_ROLE_ARN="arn:aws:iam::XXXXXXXXXXXX:role/labo-ec2-admin-role"
+export BUCKET="labo-company-secrets-XXXXXXXXXXXX"
+export WEBBOX_IP="X.X.X.X"
