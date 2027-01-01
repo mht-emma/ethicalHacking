@@ -9,8 +9,17 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 TF="$HERE/../terraform"
 PREFIX="${PREFIX:-labo}"
 
-DEV_POLICY_ARN="$(terraform -chdir="$TF" output -raw dev_policy_arn)"
-BUCKET="$(terraform -chdir="$TF" output -raw bucket_expose)"
+# Valeurs du labo : depuis _env.local.sh (coequipier sans Terraform) sinon terraform output
+LOCAL="$HERE/../scripts/_env.local.sh"
+if [ -f "$LOCAL" ]; then
+  # shellcheck source=/dev/null
+  source "$LOCAL"   # fournit DEV_POLICY_ARN, BUCKET, ...
+  echo "[*] Valeurs chargees depuis scripts/_env.local.sh"
+else
+  DEV_POLICY_ARN="$(terraform -chdir="$TF" output -raw dev_policy_arn)"
+  BUCKET="$(terraform -chdir="$TF" output -raw bucket_expose)"
+  echo "[*] Valeurs chargees depuis terraform output"
+fi
 SG=$(aws ec2 describe-security-groups --filters "Name=group-name,Values=${PREFIX}-sg-open" --query 'SecurityGroups[0].GroupId' --output text)
 
 echo "[*] IAM : on remplace la policy de dev-leaked par une version recon SEULEMENT"

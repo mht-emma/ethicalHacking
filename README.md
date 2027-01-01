@@ -8,6 +8,17 @@ ne dépend de l'interface web d'AWS, qui, elle, change souvent.
 > ⚠️ **À déployer uniquement dans un compte AWS dédié au labo.** Ces ressources
 > sont *volontairement* vulnérables. Détruire après usage (`terraform destroy`).
 
+## Répartition & machines
+Chacun travaille sur **sa** machine. Qui a besoin de quoi :
+- **Emma** déploie (TP04) et garde `terraform/` + le `terraform.tfstate` sur **sa** machine. Personne d'autre n'a besoin du state.
+- **Coéquipier 2** (audit, TP05/06) : **ses propres creds admin** (`aws configure`). `inventaire.py`, Prowler et ScoutSuite interrogent le compte en direct — aucun fichier d'Emma requis.
+- **Coéquipier 3** (exploit, TP07) : 2 choses qu'Emma lui envoie **en privé** (jamais par git) —
+  1. le fichier `scripts/_env.local.sh` (5 valeurs issues du `terraform output` d'Emma — voir `_env.local.sh.example`) ;
+  2. les 2 clés `dev-leaked`, à mettre dans `aws configure --profile dev-leaked`.
+- **TP09** (remédiation) : profil **admin** ; `remediation.sh` lit soit le `terraform output` (machine d'Emma), soit `scripts/_env.local.sh` (machine d'un coéquipier).
+
+> Règle : le **code** passe par git ; les **valeurs du déploiement** (surtout la clé secrète `dev-leaked`) passent par un **canal privé**, jamais par le dépôt.
+
 ## Prérequis
 - Poste prêt (TP00) : `aws`, `terraform`, `python3`, `boto3` (venv), `jq`, `nmap`.
 - Compte AWS (TP01) + `aws configure` avec un utilisateur **admin** (TP02).
@@ -42,6 +53,9 @@ scout aws                    # rapport HTML
 ```
 
 ### 4. Exploitation des 3 chemins de privesc — TP07 (profil dev-leaked)
+> Sur une machine **sans Terraform** (Coéquipier 3) : d'abord
+> `cp scripts/_env.local.sh.example scripts/_env.local.sh`, remplir les 5 valeurs
+> données par Emma, puis `aws configure --profile dev-leaked` avec ses 2 clés.
 ```bash
 cd scripts
 AWS_PROFILE=dev-leaked bash exploit_famille_A.sh   # s'auto-octroie admin
@@ -89,6 +103,7 @@ terraform destroy        # tape "yes"
 ## Contenu
 ```
 terraform/   main.tf variables.tf iam.tf s3.tf network.tf outputs.tf
-scripts/     _env.sh inventaire.py exploit_famille_A/B/C.sh avant_apres.py
+scripts/     _env.sh _env.local.sh.example inventaire.py
+             exploit_famille_A/B/C.sh avant_apres.py
 remediation/ remediation.sh
 ```
