@@ -74,28 +74,28 @@ resource "aws_iam_policy" "dev_policy" {
       },
       {
         # FAMILLE A : dev-leaked peut reecrire SA PROPRE policy en version admin
-        Sid      = "FamilleA_CreatePolicyVersion"
+        Sid      = "FamilleACreatePolicyVersion"
         Effect   = "Allow"
         Action   = ["iam:CreatePolicyVersion", "iam:SetDefaultPolicyVersion", "iam:DeletePolicyVersion"]
         Resource = local.dev_policy_arn
       },
       {
         # FAMILLE B : dev-leaked peut s'emparer de l'utilisateur ops-admin
-        Sid      = "FamilleB_PrendreOpsAdmin"
+        Sid      = "FamilleBPrendreOpsAdmin"
         Effect   = "Allow"
         Action   = ["iam:CreateAccessKey", "iam:CreateLoginProfile", "iam:UpdateLoginProfile"]
         Resource = aws_iam_user.ops_admin.arn
       },
       {
         # FAMILLE C (1/2) : dev-leaked peut passer le role admin a une instance
-        Sid      = "FamilleC_PassRole"
+        Sid      = "FamilleCPassRole"
         Effect   = "Allow"
         Action   = "iam:PassRole"
         Resource = aws_iam_role.ec2_admin.arn
       },
       {
         # FAMILLE C (2/2) : ... et lancer une instance qui le porte
-        Sid    = "FamilleC_RunInstances"
+        Sid    = "FamilleCRunInstances"
         Effect = "Allow"
         Action = [
           "ec2:RunInstances", "ec2:AssociateIamInstanceProfile",

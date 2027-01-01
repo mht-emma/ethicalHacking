@@ -35,3 +35,6 @@ venv/
 # Valeurs locales du labo fournies par Emma (propre a chaque poste)
 _env.local.sh
 scripts/_env.local.sh
+
+# Sauvegardes locales
+*.bak
